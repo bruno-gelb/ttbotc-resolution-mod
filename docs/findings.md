@@ -93,11 +93,10 @@ whether the config is valid; if not, the game shows `invalidcfg` from `LOCAL/STR
   5 / 5 / 4 (outputs: Wine's default PulseAudio output, JBL Tune 525BT, Radeon HDMI, Ryzen analog; 3 MIDI devices),
   measured on 2026-11-13 with `WINEDEBUG=+relay` on those functions in a Steam launch. Run outside Steam's runtime
   container, Wine can't load its audio driver and reports 0 devices, so measure inside Steam. **The counts change
-  when a device comes or goes (Bluetooth headphones), and the error comes back.** For now, a launch script
-  (`tzar-run` in the `workstation` repo) rewrites them before every start: Wine's wave and DirectSound outputs are
-  the PipeWire sinks plus Wine's own default "PulseAudio Output", and its MIDI outputs are the writable ALSA
-  sequencer ports outside the kernel's System client (`/proc/asound/seq/clients`). Patching the check out is
-  [#4](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/4).
+  when a device comes or goes (Bluetooth headphones), and the error comes back.** Wine's wave and DirectSound outputs
+  are the PipeWire sinks plus Wine's own default "PulseAudio Output", and its MIDI outputs are the writable ALSA
+  sequencer ports outside the kernel's System client (`/proc/asound/seq/clients`). Patching the check out was
+  [#4](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/4) (below).
 - **DirectDraw (`0x455890`, only when `DIRECTXDEVICE` isn't -1).** `DIRECTDRAW_DEVICESNUMBER` - 1 must equal the
   number of devices `DirectDrawEnumerateA` reports (callback `0x50fc00` counts all of them). cnc-ddraw reports one,
   so the shipped value 2 works.
@@ -191,13 +190,10 @@ What was changed in the game folder (`~/.steam/debian-installation/steamapps/com
 - Added cnc-ddraw v7.1.0.0 (`ddraw.dll`, `ddraw.ini`, `Shaders/`): `fullscreen=true`, `maintas=true`,
   `inject_resolution=1832x768`, `resolutions=2`, `renderer=opengl`, plus a `[Tzar_]` section with `adjmouse=true`,
   since the game process is `Tzar_.exe` and cnc-ddraw's own preset is named `[Tzar]`.
-- Steam launch options: `WINEDLLOVERRIDES=ddraw=n,b` plus the `workstation` repo's `native-scale-run` (100%
-  display scale while the game runs). To be replaced by `tzar-run %command%` from the same repo, which does both
-  and also rewrites the sound device counts.
+- Steam launch options: `WINEDLLOVERRIDES=ddraw=n,b`, with the display at 100% scale while the game ran.
 
 The original files are in `ttbotc_backup_2026-11-13/` in the game folder. To undo: copy them back, delete
-`ddraw.dll`, `ddraw.ini` and `Shaders/`, and clear the launch options. `localconfig.vdf` from before the launch
-options change is in `~/clients/personal/localconfig.vdf.bak-2026-11-13-tzar`.
+`ddraw.dll`, `ddraw.ini` and `Shaders/`, and clear the launch options.
 
 What to check: the game starts; the menus show centered; in a game the frame fills the width with the map view
 across it; scrolling to the map's right edge; the minimap's view rectangle; clicks land under the cursor.
