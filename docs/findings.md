@@ -94,7 +94,7 @@ whether the config is valid; if not, the game shows `invalidcfg` from `LOCAL/STR
   measured on 2026-11-13 with `WINEDEBUG=+relay` on those functions in a Steam launch. Run outside Steam's runtime
   container, Wine can't load its audio driver and reports 0 devices, so measure inside Steam. **The counts change
   when a device comes or goes (Bluetooth headphones), and the error comes back.** For now, a launch script
-  (`tzar-run` in the `workstation` repo) rewrites them before every start: Wine's wave and DirectSound outputs are
+  (`tzar-run` in the `infra` repo) rewrites them before every start: Wine's wave and DirectSound outputs are
   the PipeWire sinks plus Wine's own default "PulseAudio Output", and its MIDI outputs are the writable ALSA
   sequencer ports outside the kernel's System client (`/proc/asound/seq/clients`). Patching the check out is
   [#4](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/4).
@@ -191,7 +191,7 @@ What was changed in the game folder (`~/.steam/debian-installation/steamapps/com
 - Added cnc-ddraw v7.1.0.0 (`ddraw.dll`, `ddraw.ini`, `Shaders/`): `fullscreen=true`, `maintas=true`,
   `inject_resolution=1832x768`, `resolutions=2`, `renderer=opengl`, plus a `[Tzar_]` section with `adjmouse=true`,
   since the game process is `Tzar_.exe` and cnc-ddraw's own preset is named `[Tzar]`.
-- Steam launch options: `WINEDLLOVERRIDES=ddraw=n,b` plus the `workstation` repo's `native-scale-run` (100%
+- Steam launch options: `WINEDLLOVERRIDES=ddraw=n,b` plus the `infra` repo's `native-scale-run` (100%
   display scale while the game runs). To be replaced by `tzar-run %command%` from the same repo, which does both
   and also rewrites the sound device counts.
 
