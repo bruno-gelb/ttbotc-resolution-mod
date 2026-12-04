@@ -1,0 +1,7 @@
+# Commits that git blame skips: ones that only reformat, so blame shows the change that last meant something.
+# GitHub's blame view reads this file by itself; for git blame here, once per clone:
+#
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format the code with ruff format
+30b00e356ba47b0b6902a39d179f8d7f793a332d
