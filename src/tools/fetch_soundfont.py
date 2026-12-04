@@ -70,7 +70,13 @@ def deb_member(deb: bytes, wanted: set[str]) -> dict[str, bytes]:
         i += 60 + size + (size & 1)
         if name == "data.tar.xz":
             with tarfile.open(fileobj=io.BytesIO(lzma.decompress(body))) as tar:
-                return {m: tar.extractfile(m).read() for m in wanted}
+                files = {}
+                for m in wanted:
+                    member = tar.extractfile(m)  # None when m is there, but not a regular file
+                    if member is None:
+                        sys.exit(f"{m} in the package isn't a regular file")
+                    files[m] = member.read()
+                return files
     sys.exit("no data.tar.xz in the package")
 
 

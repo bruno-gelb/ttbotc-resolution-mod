@@ -13,6 +13,7 @@ generator) always stay.
 """
 
 import struct
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 INSTRUMENT = 41  # preset generator: which instrument
@@ -86,7 +87,7 @@ def presets(data: bytes) -> list[tuple[int, int, str]]:
     ]
 
 
-def trim(data: bytes, keep: dict[tuple[int, int], set[int] | None]) -> bytes:
+def trim(data: bytes, keep: Mapping[tuple[int, int], set[int] | None]) -> bytes:
     """data with only the presets whose (bank, program) is in keep, and what they need to play the notes keep maps
     them to (None: every note)."""
     if data[:4] != b"RIFF" or data[8:12] != b"sfbk":
