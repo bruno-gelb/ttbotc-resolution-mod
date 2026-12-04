@@ -23,7 +23,7 @@ def unknown_build(game: Path) -> None:
     exe.write_bytes(data)
 
 
-def run_main(monkeypatch, capsys, *args) -> tuple[int, str]:
+def run_main(monkeypatch, capsys, *args) -> tuple[int | str | None, str]:
     monkeypatch.setattr(sys, "argv", ["tzar-widescreen", *map(str, args)])
     with pytest.raises(SystemExit) as exit_:
         cli.main()

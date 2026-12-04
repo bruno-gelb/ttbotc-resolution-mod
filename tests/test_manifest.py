@@ -20,12 +20,15 @@ def test_no_manifest_means_not_installed(tmp_path):
 def test_manifest_from_0_1_0_has_no_width(tmp_path):
     (tmp_path / FILE).write_text(json.dumps({"version": "0.1.0", "tzar_ini": {}, "moved_aside": []}))
     manifest = Manifest.load(tmp_path)
+    assert manifest is not None
     assert manifest.width == 1832  # the only width 0.1.0 used
 
 
 def test_unknown_keys_are_ignored(tmp_path):
     (tmp_path / FILE).write_text(json.dumps({"version": "9.0.0", "width": 1500, "from_the_future": True}))
-    assert Manifest.load(tmp_path).width == 1500
+    manifest = Manifest.load(tmp_path)
+    assert manifest is not None
+    assert manifest.width == 1500
 
 
 @pytest.mark.parametrize(
