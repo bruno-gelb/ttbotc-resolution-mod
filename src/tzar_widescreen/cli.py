@@ -16,12 +16,16 @@ WIDTH = click.IntRange(resolutions.MIN_WIDTH, resolutions.MAX_WIDTH)
 HEIGHT = resolutions.HEIGHT
 
 width_option = click.option(
-    "--width", type=WIDTH,
+    "--width",
+    type=WIDTH,
     help=f"The game's width in pixels, {resolutions.MIN_WIDTH} to {resolutions.MAX_WIDTH}; the height stays {HEIGHT}. "
-         "Default: your screen's shape.")
+    "Default: your screen's shape.",
+)
 game_dir_option = click.option(
-    "--game-dir", type=click.Path(exists=True, file_okay=False, path_type=Path),
-    help="The Tzar folder, if it isn't found on its own.")
+    "--game-dir",
+    type=click.Path(exists=True, file_okay=False, path_type=Path),
+    help="The Tzar folder, if it isn't found on its own.",
+)
 yes_option = click.option("--yes", "-y", is_flag=True, help="Don't ask anything.")
 # Written by src/tools/build_release.py and bundled with the release programs: the licenses of what's inside them.
 NOTICES = Path(__file__).parent / "THIRD-PARTY-NOTICES.txt"
@@ -33,8 +37,9 @@ def _show_licenses(ctx: click.Context, _param, value: bool) -> None:
     if NOTICES.is_file():
         click.echo(NOTICES.read_text(encoding="utf-8"))
     else:
-        click.echo("This copy isn't a release build, so it has no third-party notices: see the README's License "
-                   "section.")
+        click.echo(
+            "This copy isn't a release build, so it has no third-party notices: see the README's License section."
+        )
     ctx.exit()
 
 
@@ -50,14 +55,14 @@ def _pick_game_dir(given: Path | None) -> Path:
     if given:
         report.game_dir = given
         if not game.is_game_dir(given):
-            raise install.InstallError(f"{given} doesn't look like the Tzar folder "
-                                       f"(no {' or '.join(game.EXES)} in it)")
+            raise install.InstallError(f"{given} doesn't look like the Tzar folder (no {' or '.join(game.EXES)} in it)")
         return given.resolve()
     found = game.find()
     if not found:
         raise install.InstallError(
             "couldn't find the game. Put this program in the Tzar folder and run it from there, "
-            "or pass the folder: --game-dir \"<path to Tzar>\"")
+            'or pass the folder: --game-dir "<path to Tzar>"'
+        )
     if len(found) == 1:
         return found[0]
     return found[_menu("Found more than one Tzar folder:", [str(p) for p in found]) - 1]
@@ -146,8 +151,9 @@ def _interactive(path: Path, state: install.Status) -> None:
             click.echo("The mod is installed, but the game's files were put back, probably by a Steam update.\n")
         else:
             click.echo("The mod is installed, but the game's Wine prefix doesn't have its setting yet.\n")
-        picked = _menu("What now?", ["apply the mod again", "change the resolution and apply it",
-                                     "remove the mod", "nothing"])
+        picked = _menu(
+            "What now?", ["apply the mod again", "change the resolution and apply it", "remove the mod", "nothing"]
+        )
         if picked == 1:
             _do_install(path, state.width or resolutions.DEFAULT_WIDTH)
         elif picked == 2:
@@ -156,8 +162,11 @@ def _interactive(path: Path, state: install.Status) -> None:
             _do_uninstall(path)
         return
     if state.installed:
-        picked = _menu("What now?", ["change the resolution", "remove the mod and put the original files back",
-                                     "nothing"], default=3)
+        picked = _menu(
+            "What now?",
+            ["change the resolution", "remove the mod and put the original files back", "nothing"],
+            default=3,
+        )
         if picked == 1:
             click.echo()
             _do_install(path, _choose_width(state.width))
@@ -178,8 +187,14 @@ def _interactive(path: Path, state: install.Status) -> None:
 @game_dir_option
 @yes_option
 @click.version_option(__version__, prog_name="tzar-widescreen")
-@click.option("--licenses", is_flag=True, expose_value=False, is_eager=True, callback=_show_licenses,
-              help="Show the licenses of the mod and of the software bundled with it, and exit.")
+@click.option(
+    "--licenses",
+    is_flag=True,
+    expose_value=False,
+    is_eager=True,
+    callback=_show_licenses,
+    help="Show the licenses of the mod and of the software bundled with it, and exit.",
+)
 @click.pass_context
 def cli(ctx: click.Context, width: int | None, game_dir: Path | None, yes: bool) -> None:
     """Widescreen mod for Tzar: The Burden of the Crown.
@@ -228,9 +243,11 @@ def status_command(ctx: click.Context, game_dir: Path | None) -> None:
     """Show what's installed, without changing anything."""
     _, state = _open_game(game_dir or ctx.obj["game_dir"])
     if state.exe:
-        click.echo(f"{state.exe_name}: {state.exe.width}x{state.exe.height}, "
-                   f"{state.exe.patched} of {state.exe.total} fixes applied"
-                   + (", music through the mod's synthesizer" if state.exe.music else ""))
+        click.echo(
+            f"{state.exe_name}: {state.exe.width}x{state.exe.height}, "
+            f"{state.exe.patched} of {state.exe.total} fixes applied"
+            + (", music through the mod's synthesizer" if state.exe.music else "")
+        )
 
 
 def _offer_report(lead: str, message: str, trace: str | None = None) -> None:

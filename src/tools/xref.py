@@ -76,7 +76,8 @@ def refs(va):
     for i in all_ins():
         for op in i.operands:
             if (op.type == capstone.x86.X86_OP_IMM and (op.imm & 0xFFFFFFFF) == va) or (
-                    op.type == capstone.x86.X86_OP_MEM and (op.mem.disp & 0xFFFFFFFF) == va):
+                op.type == capstone.x86.X86_OP_MEM and (op.mem.disp & 0xFFFFFFFF) == va
+            ):
                 out.append(i)
                 break
     return out
@@ -97,7 +98,7 @@ def find_str(text):
 
 def dis(va, n):
     off = va - code_va
-    for k, i in enumerate(md.disasm(code[off:off + n * 16], va)):
+    for k, i in enumerate(md.disasm(code[off : off + n * 16], va)):
         if k >= n:
             break
         print(fmt(i))
@@ -115,8 +116,12 @@ def run(argv):
     elif cmd == "calls":
         va = int(argv[1], 16)
         for i in all_ins():
-            if i.mnemonic in ("call", "jmp") and i.operands and i.operands[0].type == capstone.x86.X86_OP_IMM \
-                    and (i.operands[0].imm & 0xFFFFFFFF) == va:
+            if (
+                i.mnemonic in ("call", "jmp")
+                and i.operands
+                and i.operands[0].type == capstone.x86.X86_OP_IMM
+                and (i.operands[0].imm & 0xFFFFFFFF) == va
+            ):
                 print(fmt(i))
     elif cmd == "imm":
         val = int(argv[1], 16)
@@ -129,12 +134,17 @@ def run(argv):
         near = int(argv[2], 16) if len(argv) > 2 else None
         ins = all_ins()
         for k, i in enumerate(ins):
-            if any(op.type == capstone.x86.X86_OP_MEM and op.mem.base != 0 and op.mem.index == 0
-                   and op.mem.disp == off for op in i.operands):
+            if any(
+                op.type == capstone.x86.X86_OP_MEM and op.mem.base != 0 and op.mem.index == 0 and op.mem.disp == off
+                for op in i.operands
+            ):
                 if near is not None:
-                    window = ins[max(0, k - 8): k + 9]
-                    if not any(op.type == capstone.x86.X86_OP_IMM and (op.imm & 0xFFFFFFFF) == near
-                               for w in window for op in w.operands):
+                    window = ins[max(0, k - 8) : k + 9]
+                    if not any(
+                        op.type == capstone.x86.X86_OP_IMM and (op.imm & 0xFFFFFFFF) == near
+                        for w in window
+                        for op in w.operands
+                    ):
                         continue
                 print(fmt(i))
     elif cmd == "data":

@@ -12,7 +12,7 @@ def _section_body(text: str, section: str) -> tuple[int, int] | None:
     header = re.search(rf"(?im)^\[{re.escape(section)}\][ \t]*\r?$", text)
     if not header:
         return None
-    nxt = re.search(r"(?m)^\[", text[header.end():])
+    nxt = re.search(r"(?m)^\[", text[header.end() :])
     return header.end(), header.end() + nxt.start() if nxt else len(text)
 
 
@@ -38,9 +38,9 @@ def set_key(text: str, section: str, key: str, value: str) -> str:
     start, end = span
     match = _key_pattern(key).search(text, start, end)
     if match:
-        return text[:match.start(2)] + value + text[match.end(2):]
+        return text[: match.start(2)] + value + text[match.end(2) :]
     # start points at the "\n" ending the header line: insert the key right after it
-    return text[:start + 1] + f"{key}={value}{nl}" + text[start + 1:]
+    return text[: start + 1] + f"{key}={value}{nl}" + text[start + 1 :]
 
 
 def read(path: Path) -> str:

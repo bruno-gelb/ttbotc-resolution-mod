@@ -19,7 +19,7 @@ def unknown_build(game: Path) -> None:
     exe = game / STEAM_EXE
     data = bytearray(exe.read_bytes())
     offset = exe_patch.SIZE_PATCHES[0].va - IMAGE_BASE
-    data[offset:offset + 9] = bytes.fromhex("4325ffff000081c7ac")  # what #65's exe has there
+    data[offset : offset + 9] = bytes.fromhex("4325ffff000081c7ac")  # what #65's exe has there
     exe.write_bytes(data)
 
 
@@ -61,7 +61,8 @@ def test_without_a_game_folder_it_still_reports():
 
 def test_a_long_traceback_keeps_its_end_and_fits():
     trace = "Traceback (most recent call last):\n" + "".join(
-        f'  File "/somewhere/module{i}.py", line {i}, in function{i}\n    do_something({i})\n' for i in range(500))
+        f'  File "/somewhere/module{i}.py", line {i}, in function{i}\n    do_something({i})\n' for i in range(500)
+    )
     trace += "RuntimeError: the actual problem\n"
     url = report.issue_url("RuntimeError: the actual problem", trace)
     assert len(url) <= report.MAX_URL
@@ -89,6 +90,7 @@ def test_every_failure_gets_the_link(tmp_path, monkeypatch, capsys):
 def test_a_crash_shows_the_traceback_and_the_link_and_waits(game, monkeypatch, capsys):
     def crash(_):
         raise RuntimeError("something the mod didn't expect")
+
     monkeypatch.setattr(cli.install, "status", crash)
     monkeypatch.setattr(cli.game, "find", lambda: [game])
     monkeypatch.setattr(sys, "platform", "win32")  # a double-click start on Windows

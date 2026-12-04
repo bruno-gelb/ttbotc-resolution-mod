@@ -16,11 +16,11 @@ import struct
 from dataclasses import dataclass
 
 INSTRUMENT = 41  # preset generator: which instrument
-KEY_RANGE = 43   # zone generator: low key in the low byte, high key in the high byte
-SAMPLE_ID = 53   # instrument generator: which sample
+KEY_RANGE = 43  # zone generator: low key in the low byte, high key in the high byte
+SAMPLE_ID = 53  # instrument generator: which sample
 ALL_NOTES = frozenset(range(128))
-PADDING = 46     # zero sample points the SoundFont 2 spec asks for after each sample
-ROM = 0x8000     # sampleType flag: the sample lives in a ROM, not in this file
+PADDING = 46  # zero sample points the SoundFont 2 spec asks for after each sample
+ROM = 0x8000  # sampleType flag: the sample lives in a ROM, not in this file
 
 RECORD = {"phdr": 38, "pbag": 4, "pmod": 10, "pgen": 4, "inst": 22, "ibag": 4, "imod": 10, "igen": 4, "shdr": 46}
 
@@ -46,10 +46,10 @@ def _chunks(data: bytes, start: int, end: int) -> dict[bytes, tuple[int, int]]:
     found = {}
     i = start
     while i + 8 <= end:
-        cid, size = data[i:i + 4], struct.unpack_from("<I", data, i + 4)[0]
+        cid, size = data[i : i + 4], struct.unpack_from("<I", data, i + 4)[0]
         body = i + 8
         if cid == b"LIST":
-            found[data[body:body + 4]] = (body + 4, body + size)
+            found[data[body : body + 4]] = (body + 4, body + size)
         else:
             found[cid] = (body, body + size)
         i = body + size + (size & 1)
@@ -61,7 +61,7 @@ def _records(data: bytes, span: tuple[int, int], name: str) -> list[bytes]:
     start, end = span
     if (end - start) % size:
         raise SoundFontError(f"{name} isn't a whole number of {size}-byte records")
-    return [data[i:i + size] for i in range(start, end, size)]
+    return [data[i : i + size] for i in range(start, end, size)]
 
 
 def _u16(record: bytes, offset: int) -> int:
@@ -80,8 +80,10 @@ def presets(data: bytes) -> list[tuple[int, int, str]]:
     """(bank, program, name) of every preset."""
     top = _chunks(data, 12, len(data))
     pdta = _chunks(data, *top[b"pdta"])
-    return [(_u16(r, 22), _u16(r, 20), r[:20].split(b"\0")[0].decode("latin-1"))
-            for r in _records(data, pdta[b"phdr"], "phdr")[:-1]]
+    return [
+        (_u16(r, 22), _u16(r, 20), r[:20].split(b"\0")[0].decode("latin-1"))
+        for r in _records(data, pdta[b"phdr"], "phdr")[:-1]
+    ]
 
 
 def trim(data: bytes, keep: dict[tuple[int, int], set[int] | None]) -> bytes:
@@ -142,8 +144,10 @@ def trim(data: bytes, keep: dict[tuple[int, int], set[int] | None]) -> bytes:
                 kept_ibags.add(b)
                 if sample is not None:
                     samples.add(sample)
-    headers = [Sample(r, r[:20], *struct.unpack_from("<IIII", r, 20), *struct.unpack_from("<HH", r, 42))
-               for r in t["shdr"][:-1]]
+    headers = [
+        Sample(r, r[:20], *struct.unpack_from("<IIII", r, 20), *struct.unpack_from("<HH", r, 42))
+        for r in t["shdr"][:-1]
+    ]
     todo = list(samples)
     while todo:  # stereo partners, which may point further
         s = todo.pop()
@@ -162,19 +166,23 @@ def trim(data: bytes, keep: dict[tuple[int, int], set[int] | None]) -> bytes:
             raise SoundFontError(f"sample {h.name!r} is in a ROM")
         lo, hi = min(h.start, h.loop_start), max(h.end, h.loop_end)
         base = len(smpl) // 2 - lo
-        smpl += data[smpl_start + lo * 2:smpl_start + hi * 2] + bytes(PADDING * 2)
+        smpl += data[smpl_start + lo * 2 : smpl_start + hi * 2] + bytes(PADDING * 2)
         if sm24:
-            s24 += data[sm24[0] + lo:sm24[0] + hi] + bytes(PADDING)
+            s24 += data[sm24[0] + lo : sm24[0] + hi] + bytes(PADDING)
         link = new_sample.get(h.link, 0)
-        shdr.append(h.raw[:20] + struct.pack("<IIII", h.start + base, h.end + base, h.loop_start + base,
-                                             h.loop_end + base) + h.raw[36:42] + struct.pack("<HH", link, h.type))
+        shdr.append(
+            h.raw[:20]
+            + struct.pack("<IIII", h.start + base, h.end + base, h.loop_start + base, h.loop_end + base)
+            + h.raw[36:42]
+            + struct.pack("<HH", link, h.type)
+        )
     shdr.append(t["shdr"][-1])
 
     def rebuild(headers, bags, gens, mods, at: int, keep_headers, kept_bags, link_oper, remap):
         """New (headers, bags, gens, mods) with only the kept zones, and link_oper generators' amounts remapped."""
         nh, nb, ng, nm = [], [], [], []
         for h in keep_headers:
-            nh.append(headers[h][:at] + struct.pack("<H", len(nb)) + headers[h][at + 2:])
+            nh.append(headers[h][:at] + struct.pack("<H", len(nb)) + headers[h][at + 2 :])
             for b, (g0, g1), (m0, m1) in zones(headers, bags, at, h):
                 if b not in kept_bags:
                     continue
@@ -184,21 +192,37 @@ def trim(data: bytes, keep: dict[tuple[int, int], set[int] | None]) -> bytes:
                     ng.append(struct.pack("<HH", oper, remap[amount]) if oper == link_oper else gens[g])
                 nm.extend(mods[m0:m1])
         terminal = headers[-1]
-        nh.append(terminal[:at] + struct.pack("<H", len(nb)) + terminal[at + 2:])
+        nh.append(terminal[:at] + struct.pack("<H", len(nb)) + terminal[at + 2 :])
         nb.append(struct.pack("<HH", len(ng), len(nm)))
         ng.append(gens[-1])
         nm.append(mods[-1])
         return nh, nb, ng, nm
 
-    p_h, p_b, p_g, p_m = rebuild(phdr, t["pbag"], t["pgen"], t["pmod"], 24, chosen, kept_pbags, INSTRUMENT,
-                                 new_instrument)
-    i_h, i_b, i_g, i_m = rebuild(t["inst"], t["ibag"], t["igen"], t["imod"], 20, instruments, kept_ibags, SAMPLE_ID,
-                                 new_sample)
+    p_h, p_b, p_g, p_m = rebuild(
+        phdr, t["pbag"], t["pgen"], t["pmod"], 24, chosen, kept_pbags, INSTRUMENT, new_instrument
+    )
+    i_h, i_b, i_g, i_m = rebuild(
+        t["inst"], t["ibag"], t["igen"], t["imod"], 20, instruments, kept_ibags, SAMPLE_ID, new_sample
+    )
 
-    info = _chunk(b"LIST", data[top[b"INFO"][0] - 4:top[b"INFO"][1]])
+    info = _chunk(b"LIST", data[top[b"INFO"][0] - 4 : top[b"INFO"][1]])
     sdta_out = _list(b"sdta", [_chunk(b"smpl", bytes(smpl))] + ([_chunk(b"sm24", bytes(s24))] if sm24 else []))
-    pdta_out = _list(b"pdta", [_chunk(name.encode(), b"".join(records)) for name, records in [
-        ("phdr", p_h), ("pbag", p_b), ("pmod", p_m), ("pgen", p_g),
-        ("inst", i_h), ("ibag", i_b), ("imod", i_m), ("igen", i_g), ("shdr", shdr)]])
+    pdta_out = _list(
+        b"pdta",
+        [
+            _chunk(name.encode(), b"".join(records))
+            for name, records in [
+                ("phdr", p_h),
+                ("pbag", p_b),
+                ("pmod", p_m),
+                ("pgen", p_g),
+                ("inst", i_h),
+                ("ibag", i_b),
+                ("imod", i_m),
+                ("igen", i_g),
+                ("shdr", shdr),
+            ]
+        ],
+    )
     body = b"sfbk" + info + sdta_out + pdta_out
     return b"RIFF" + struct.pack("<I", len(body)) + body

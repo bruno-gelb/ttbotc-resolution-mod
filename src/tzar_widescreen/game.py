@@ -72,7 +72,7 @@ def _steam_roots() -> list[Path]:
             home / ".steam/debian-installation",
             home / ".local/share/Steam",
             home / ".var/app/com.valvesoftware.Steam/.local/share/Steam",  # Flatpak
-            home / "snap/steam/common/.local/share/Steam",                 # Snap
+            home / "snap/steam/common/.local/share/Steam",  # Snap
         ]
     return roots
 

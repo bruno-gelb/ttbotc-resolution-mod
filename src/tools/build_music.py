@@ -23,15 +23,27 @@ FLAGS = ["-O2", "-std=c99", "-Wall", "-Wextra", "-Wno-unused-function", "-Wno-un
 
 def zig_cc(*args: str) -> None:
     # TinySoundFont as a system include: strict warnings for the mod's code, not for the vendored library's
-    subprocess.run([sys.executable, "-m", "ziglang", "cc", *FLAGS, "-isystem", str(NATIVE / "third_party"), *args],
-                   check=True, cwd=ROOT)
+    subprocess.run(
+        [sys.executable, "-m", "ziglang", "cc", *FLAGS, "-isystem", str(NATIVE / "third_party"), *args],
+        check=True,
+        cwd=ROOT,
+    )
 
 
 def build_dll(out: Path = OUT) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     dll = out / "TZMUS.dll"
-    zig_cc("-target", "x86-windows-gnu", "-shared", "-s", "-o", str(dll),
-           str(NATIVE / "tzmus" / "tzmus.c"), str(NATIVE / "tzmus" / "core.c"), str(NATIVE / "tzmus" / "tzmus.def"))
+    zig_cc(
+        "-target",
+        "x86-windows-gnu",
+        "-shared",
+        "-s",
+        "-o",
+        str(dll),
+        str(NATIVE / "tzmus" / "tzmus.c"),
+        str(NATIVE / "tzmus" / "core.c"),
+        str(NATIVE / "tzmus" / "tzmus.def"),
+    )
     for leftover in out.iterdir():  # the linker's import library and the like: not needed
         if leftover.suffix.lower() in (".lib", ".pdb", ".a"):
             leftover.unlink()
@@ -61,7 +73,9 @@ def write_licenses() -> None:
         f"{zig_license}\n\n"
         "and of the mingw-w64 runtime (https://www.mingw-w64.org/), which Zig links Windows DLLs with:\n\n"
         f"{mingw}\n\n"
-        f"{fluid.read_text(encoding='utf-8')}", encoding="utf-8")
+        f"{fluid.read_text(encoding='utf-8')}",
+        encoding="utf-8",
+    )
 
 
 def main() -> None:

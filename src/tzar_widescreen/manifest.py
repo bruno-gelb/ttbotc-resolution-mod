@@ -54,13 +54,19 @@ class Manifest:
         return manifest
 
     def _check(self, path: Path) -> None:
-        ok = (isinstance(self.version, str) and isinstance(self.exe, str) and isinstance(self.width, int)
-              and isinstance(self.tzar_ini, dict) and all(isinstance(k, str) for k in self.tzar_ini)
-              and all(v is None or isinstance(v, str) for v in self.tzar_ini.values())
-              and isinstance(self.moved_aside, list) and all(isinstance(n, str) for n in self.moved_aside)
-              and isinstance(self.proton_override, bool)
-              and (self.proton_previous is None or isinstance(self.proton_previous, str))
-              and (self.proton_user_reg is None or isinstance(self.proton_user_reg, str)))
+        ok = (
+            isinstance(self.version, str)
+            and isinstance(self.exe, str)
+            and isinstance(self.width, int)
+            and isinstance(self.tzar_ini, dict)
+            and all(isinstance(k, str) for k in self.tzar_ini)
+            and all(v is None or isinstance(v, str) for v in self.tzar_ini.values())
+            and isinstance(self.moved_aside, list)
+            and all(isinstance(n, str) for n in self.moved_aside)
+            and isinstance(self.proton_override, bool)
+            and (self.proton_previous is None or isinstance(self.proton_previous, str))
+            and (self.proton_user_reg is None or isinstance(self.proton_user_reg, str))
+        )
         if not ok:
             raise DamagedManifest(f"{path} has values of the wrong type")
 

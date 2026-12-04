@@ -15,11 +15,11 @@ import pytest
 from tzar_widescreen import cnc_ddraw, exe_patch, heroic, install, music, proton, report, resolutions
 
 STEAM_EXE = "Tzar_.exe"  # the game on Steam; Steam's Tzar.exe is a small launcher for it
-GOG_EXE = "Tzar.exe"     # the game on GOG
+GOG_EXE = "Tzar.exe"  # the game on GOG
 IMAGE_BASE = 0x400000
 TEXT_RVA = 0x1000
 TEXT_RAW = 0x181000  # big enough for every patch address, the import table's WINMM.dll name included
-KEY = 0x03E0         # the green color key in the map view area
+KEY = 0x03E0  # the green color key in the map view area
 ORNAMENT_PERIOD = 42
 
 TZAR_INI = (
@@ -61,13 +61,12 @@ def make_exe() -> bytes:
     struct.pack_into("<HH", headers, opt + 68, 2, 0)  # Windows GUI
     struct.pack_into("<IIIIII", headers, opt + 72, 0x100000, 0x1000, 0x100000, 0x1000, 0, 16)
     section = opt + 0xE0
-    headers[section:section + 8] = b".text\0\0\0"
-    struct.pack_into("<IIIIIIHHI", headers, section + 8, TEXT_RAW, TEXT_RVA, TEXT_RAW, 0x1000, 0, 0, 0, 0,
-                     0x60000020)
+    headers[section : section + 8] = b".text\0\0\0"
+    struct.pack_into("<IIIIIIHHI", headers, section + 8, TEXT_RAW, TEXT_RVA, TEXT_RAW, 0x1000, 0, 0, 0, 0, 0x60000020)
     data = headers + bytearray(TEXT_RAW)
     for patch in [*exe_patch.SIZE_PATCHES, *exe_patch.FIXED_PATCHES, exe_patch.MUSIC_PATCH]:
         offset = patch.va - IMAGE_BASE
-        data[offset:offset + len(patch.original)] = patch.original
+        data[offset : offset + len(patch.original)] = patch.original
     return bytes(data)
 
 
@@ -92,8 +91,11 @@ def make_frame(width: int = 1024, height: int = 768) -> bytes:
 
 def snapshot(folder: Path) -> dict[str, str]:
     """Every file under folder, by relative path, with its SHA-256."""
-    return {p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(folder.rglob("*")) if p.is_file()}
+    return {
+        p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(folder.rglob("*"))
+        if p.is_file()
+    }
 
 
 @pytest.fixture(autouse=True)
@@ -211,8 +213,17 @@ def heroic_config(config: Path, game_dir: Path, wine_prefix: Path | None, wine_t
     """Heroic's settings for a GOG install of Tzar in game_dir, as Heroic 2.22 writes them."""
     (config / "gog_store").mkdir(parents=True, exist_ok=True)
     (config / "GamesConfig").mkdir(parents=True, exist_ok=True)
-    installed = {"installed": [{"appName": heroic.GOG_ID, "install_path": str(game_dir), "version": "1.10",
-                                "platform": "windows", "install_size": "269.62 MiB"}]}
+    installed = {
+        "installed": [
+            {
+                "appName": heroic.GOG_ID,
+                "install_path": str(game_dir),
+                "version": "1.10",
+                "platform": "windows",
+                "install_size": "269.62 MiB",
+            }
+        ]
+    }
     (config / "gog_store" / "installed.json").write_text(json.dumps(installed))
     settings = {"wineVersion": {"name": "Proton-CachyOS-latest", "type": wine_type}, "autoInstallDxvk": True}
     if wine_prefix is not None:

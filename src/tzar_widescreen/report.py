@@ -77,9 +77,11 @@ def issue_url(message: str, traceback: str | None = None) -> str:
     details = "\n".join(f"- {line}" for line in facts())
 
     def body(trace: str | None) -> str:
-        text = ("## Impact\n\n<!-- Optional: how much this stops you from playing. -->\n\n"
-                f"## Details\n\n<!-- Optional: what you were doing. -->\n\nThe installer stopped with:\n\n"
-                f"```\n{message}\n```\n\n{details}\n")
+        text = (
+            "## Impact\n\n<!-- Optional: how much this stops you from playing. -->\n\n"
+            f"## Details\n\n<!-- Optional: what you were doing. -->\n\nThe installer stopped with:\n\n"
+            f"```\n{message}\n```\n\n{details}\n"
+        )
         if trace:
             text += f"\n<details><summary>Traceback</summary>\n\n```\n{trace}\n```\n\n</details>\n"
         return text

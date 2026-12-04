@@ -9,19 +9,34 @@ import pefile
 SIZES = {640, 480, 800, 600, 1024, 768, 1152, 864, 1280, 960, 720, 1600, 1200, 1920, 1080, 1360, 1366}
 WIDTHS = {640, 800, 1024, 1152, 1280, 1600, 1920, 1360, 1366}
 HEIGHTS = {480, 600, 768, 864, 960, 720, 1024, 1200, 1080}
-MODES = {(640, 480), (800, 600), (1024, 768), (1152, 864), (1280, 960), (1280, 1024), (1600, 1200), (1280, 720),
-         (1920, 1080), (1366, 768), (1360, 768)}
+MODES = {
+    (640, 480),
+    (800, 600),
+    (1024, 768),
+    (1152, 864),
+    (1280, 960),
+    (1280, 1024),
+    (1600, 1200),
+    (1280, 720),
+    (1920, 1080),
+    (1366, 768),
+    (1360, 768),
+}
 
 
 def main(path: str, mode: str = "all") -> None:
     pe = pefile.PE(path)
     base = pe.OPTIONAL_HEADER.ImageBase
     print(f"== {path}")
-    print(f"machine={hex(pe.FILE_HEADER.Machine)} timestamp={pe.FILE_HEADER.TimeDateStamp} base={hex(base)} "
-          f"entry={hex(base + pe.OPTIONAL_HEADER.AddressOfEntryPoint)}")
+    print(
+        f"machine={hex(pe.FILE_HEADER.Machine)} timestamp={pe.FILE_HEADER.TimeDateStamp} base={hex(base)} "
+        f"entry={hex(base + pe.OPTIONAL_HEADER.AddressOfEntryPoint)}"
+    )
     for s in pe.sections:
-        print(f"  section {s.Name.rstrip(b'\0').decode(errors='replace'):8} va={hex(base + s.VirtualAddress)} "
-              f"vsize={hex(s.Misc_VirtualSize)} rawsize={hex(s.SizeOfRawData)} chars={hex(s.Characteristics)}")
+        print(
+            f"  section {s.Name.rstrip(b'\0').decode(errors='replace'):8} va={hex(base + s.VirtualAddress)} "
+            f"vsize={hex(s.Misc_VirtualSize)} rawsize={hex(s.SizeOfRawData)} chars={hex(s.Characteristics)}"
+        )
     if hasattr(pe, "FileInfo"):
         for fi in pe.FileInfo:
             for entry in fi:
@@ -37,9 +52,26 @@ def main(path: str, mode: str = "all") -> None:
                 iat[i.address] = f"{imp.dll.decode()}!{i.name.decode() if i.name else i.ordinal}"
             if mode in ("all", "imports"):
                 print(f"  import {imp.dll.decode()}: {len(names)} funcs")
-                interesting = [n for n in names if any(k in n.lower() for k in (
-                    "directdraw", "metrics", "createwindow", "displaysettings", "setwindowpos", "cursor",
-                    "getprivateprofile", "clip", "adjustwindow", "movewindow", "getclientrect"))]
+                interesting = [
+                    n
+                    for n in names
+                    if any(
+                        k in n.lower()
+                        for k in (
+                            "directdraw",
+                            "metrics",
+                            "createwindow",
+                            "displaysettings",
+                            "setwindowpos",
+                            "cursor",
+                            "getprivateprofile",
+                            "clip",
+                            "adjustwindow",
+                            "movewindow",
+                            "getclientrect",
+                        )
+                    )
+                ]
                 if imp.dll.decode().lower() in ("ddraw.dll", "d3d8.dll", "d3d9.dll", "dsound.dll", "dinput.dll"):
                     interesting = names
                 if interesting:
@@ -79,7 +111,7 @@ def main(path: str, mode: str = "all") -> None:
     for i, (a, mn, ops, v) in enumerate(hits):
         if v not in WIDTHS:
             continue
-        for b, mn2, ops2, v2 in hits[max(0, i - 6): i + 7]:
+        for b, mn2, ops2, v2 in hits[max(0, i - 6) : i + 7]:
             if 0 < abs(b - a) <= 48 and (v, v2) in MODES:
                 pairs.append((a, v, b, v2))
     seen = set()
@@ -98,8 +130,18 @@ def main(path: str, mode: str = "all") -> None:
 
     print("\n== call sites of interesting imports")
     for name, refs in sorted(iat_refs.items()):
-        if any(k in name.lower() for k in ("directdraw", "metrics", "createwindow", "displaysettings",
-                                            "getprivateprofile", "clipcursor", "setwindowpos")):
+        if any(
+            k in name.lower()
+            for k in (
+                "directdraw",
+                "metrics",
+                "createwindow",
+                "displaysettings",
+                "getprivateprofile",
+                "clipcursor",
+                "setwindowpos",
+            )
+        ):
             print(f"  {name}: {', '.join(hex(r) for r in refs[:12])}{' ...' if len(refs) > 12 else ''}")
 
 

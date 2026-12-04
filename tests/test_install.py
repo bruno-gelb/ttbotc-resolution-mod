@@ -36,8 +36,11 @@ def test_install(game):
     for rel in install.BACKED_UP:
         assert backup[rel] == original[rel]  # the backup holds the originals
     manifest = Manifest.load(game / install.BACKUP_DIR)
-    assert manifest.tzar_ini == {"DEFAULTS/LAYOUT": "LAYOUT800L", "VIDEO/DIRECTXDEVICE": "-1",
-                                 "VIDEO/DIRECTDRAW_DEVICESNUMBER": "2"}
+    assert manifest.tzar_ini == {
+        "DEFAULTS/LAYOUT": "LAYOUT800L",
+        "VIDEO/DIRECTXDEVICE": "-1",
+        "VIDEO/DIRECTDRAW_DEVICESNUMBER": "2",
+    }
     assert manifest.moved_aside == []
 
 

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ORNAMENT_X = 810  # where the vine ornament on the top bar starts in the 1024-wide original
-TOP_BAR_H = 30    # rows 0..29 are the top bar (LAYOUT.INI: the view starts at y = 30)
+TOP_BAR_H = 30  # rows 0..29 are the top bar (LAYOUT.INI: the view starts at y = 30)
 
 
 class BadBitmap(Exception):
@@ -47,8 +47,8 @@ def _write16(header: bytes, w: int, h: int, rows) -> bytes:
     stride = (w * 2 + 3) & ~3
     hdr = bytearray(header)
     struct.pack_into("<I", hdr, 2, len(header) + stride * h)  # file size
-    struct.pack_into("<ii", hdr, 18, w, h)                      # bottom-up
-    struct.pack_into("<I", hdr, 34, stride * h)                 # image size
+    struct.pack_into("<ii", hdr, 18, w, h)  # bottom-up
+    struct.pack_into("<I", hdr, 34, stride * h)  # image size
     out = bytearray(hdr)
     pad = b"\0" * (stride - w * 2)
     for y in range(h - 1, -1, -1):
@@ -58,6 +58,7 @@ def _write16(header: bytes, w: int, h: int, rows) -> bytes:
 
 def _ornament_period(rows, x0: int, x1: int) -> int:
     """The horizontal shift at which the ornament best matches itself (mean absolute difference)."""
+
     def chan(p):
         return (p >> 10) & 31, (p >> 5) & 31, p & 31
 
