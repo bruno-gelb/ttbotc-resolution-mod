@@ -1,8 +1,8 @@
 import struct
 
 import pytest
-
 from conftest import KEY, ORNAMENT_PERIOD, make_frame
+
 from tzar_widescreen import frame
 
 

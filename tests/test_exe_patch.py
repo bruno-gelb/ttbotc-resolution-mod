@@ -1,8 +1,8 @@
 import struct
 
 import pytest
-
 from conftest import IMAGE_BASE, make_exe
+
 from tzar_widescreen import exe_patch
 
 
@@ -25,7 +25,7 @@ def test_apply_sets_the_size_and_every_fix():
 def test_apply_changes_only_the_patch_spots():
     original = make_exe()
     patched = exe_patch.apply(original, 1832, 768)
-    changed = sum(a != b for a, b in zip(original, patched))
+    changed = sum(a != b for a, b in zip(original, patched, strict=True))
     assert changed == 14  # 4 bytes of screen size, 8 of redraw tracking, 2 of the sound check
 
 

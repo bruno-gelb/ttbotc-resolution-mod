@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import soundfont  # noqa: E402
+import soundfont
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "src" / "tzar_widescreen" / "music"

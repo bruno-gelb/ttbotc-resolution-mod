@@ -54,8 +54,10 @@ def detect_screen() -> tuple[int, int] | None:
                 env["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH_ORIG"]
             else:
                 env.pop("LD_LIBRARY_PATH", None)
-        out = subprocess.run(["xrandr", "--current"], capture_output=True, text=True, timeout=5, env=env).stdout
+        out = subprocess.run(
+            ["xrandr", "--current"], capture_output=True, text=True, timeout=5, env=env, check=False
+        ).stdout
         match = re.search(r" connected primary (\d+)x(\d+)", out) or re.search(r" connected (\d+)x(\d+)", out)
         return (int(match.group(1)), int(match.group(2))) if match else None
-    except Exception:
+    except Exception:  # noqa: BLE001 a guess, never a reason to stop: any failure means "can't tell"
         return None

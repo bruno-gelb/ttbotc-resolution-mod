@@ -1,8 +1,8 @@
 import json
 
 import pytest
-
 from conftest import GOG_EXE, STEAM_EXE, STRINGS_INI, USER_REG, make_exe, make_frame, snapshot
+
 from tzar_widescreen import __version__, exe_patch, frame, ini, install, music, proton, resolutions
 from tzar_widescreen.manifest import FILE, Manifest
 
