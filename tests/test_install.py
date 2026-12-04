@@ -11,6 +11,13 @@ def quiet(_line):
     pass
 
 
+def saved_manifest(game) -> Manifest:
+    """The manifest the install left in the game's backup folder: there must be one."""
+    manifest = Manifest.load(game / install.BACKUP_DIR)
+    assert manifest is not None
+    return manifest
+
+
 def check_installed(game, width):
     assert exe_patch.inspect((game / STEAM_EXE).read_bytes()).width == width
     layout = ini.read(game / install.LAYOUT_INI)
@@ -19,7 +26,7 @@ def check_installed(game, width):
     ddraw = ini.read(game / "ddraw.ini")
     assert ini.get_key(ddraw, "ddraw", "inject_resolution") == f"{width}x768"
     assert ini.get_key(ddraw, "Tzar_", "adjmouse") == "true"
-    assert Manifest.load(game / install.BACKUP_DIR).width == width
+    assert saved_manifest(game).width == width
 
 
 def test_install(game):
@@ -35,7 +42,7 @@ def test_install(game):
     backup = snapshot(game / install.BACKUP_DIR)
     for rel in install.BACKED_UP:
         assert backup[rel] == original[rel]  # the backup holds the originals
-    manifest = Manifest.load(game / install.BACKUP_DIR)
+    manifest = saved_manifest(game)
     assert manifest.tzar_ini == {
         "DEFAULTS/LAYOUT": "LAYOUT800L",
         "VIDEO/DIRECTXDEVICE": "-1",
@@ -86,7 +93,7 @@ def test_someone_elses_ddraw_is_kept_and_put_back(game):
     (game / "ddraw.dll").write_bytes(b"another wrapper")
     install.install(game, 1832, log=quiet)
     assert (game / "ddraw.dll").read_bytes() == b"not really cnc-ddraw"
-    assert Manifest.load(game / install.BACKUP_DIR).moved_aside == ["ddraw.dll"]
+    assert saved_manifest(game).moved_aside == ["ddraw.dll"]
     install.uninstall(game, log=quiet)
     assert (game / "ddraw.dll").read_bytes() == b"another wrapper"
 
@@ -161,9 +168,11 @@ def test_a_game_without_strings_ini(game):
 
 def test_status(game):
     state = install.status(game)
+    assert state.exe is not None
     assert not state.installed and state.exe.is_original
     install.install(game, 1368, log=quiet)
     state = install.status(game)
+    assert state.exe is not None
     assert state.installed and state.width == 1368 and state.exe.width == 1368
 
 
@@ -171,6 +180,7 @@ def test_a_steam_update_is_detected_and_fixed(game):
     install.install(game, 1832, log=quiet)
     (game / STEAM_EXE).write_bytes(make_exe())  # Steam put the original back
     state = install.status(game)
+    assert state.exe is not None and state.width is not None
     assert state.installed and state.exe.is_original
     install.install(game, state.width, log=quiet)
     check_installed(game, 1832)
@@ -219,7 +229,7 @@ def test_linux_sets_and_removes_the_proton_override(game, prefix):
     assert install.install(game, 1832, log=quiet) is True
     text = proton.read(prefix)
     assert proton.current(text, STEAM_EXE) == proton.VALUE
-    manifest = Manifest.load(game / install.BACKUP_DIR)
+    manifest = saved_manifest(game)
     assert manifest.proton_override is True and manifest.proton_previous is None
     assert not install.status(game).proton_missing
     install.install(game, 1368, log=quiet)  # changing the width leaves it alone
@@ -241,7 +251,7 @@ def test_linux_leaves_alone_an_override_the_player_set(game, prefix):
     before = proton.add(proton.read(prefix), 7, STEAM_EXE)
     prefix.write_bytes(before.encode("latin-1"))
     install.install(game, 1832, log=quiet)
-    assert Manifest.load(game / install.BACKUP_DIR).proton_override is False
+    assert saved_manifest(game).proton_override is False
     install.uninstall(game, log=quiet)
     assert proton.read(prefix) == before
 
@@ -282,7 +292,7 @@ def test_gog_install_and_uninstall(gog_game):
     install.install(gog_game, 1832, log=quiet)
     assert exe_patch.inspect((gog_game / GOG_EXE).read_bytes()).width == 1832
     assert not (gog_game / STEAM_EXE).exists()
-    assert Manifest.load(gog_game / install.BACKUP_DIR).exe == GOG_EXE
+    assert saved_manifest(gog_game).exe == GOG_EXE
     assert (gog_game / install.BACKUP_DIR / GOG_EXE).read_bytes() == make_exe()
     assert ini.get_key(ini.read(gog_game / "ddraw.ini"), "Tzar", "adjmouse") == "true"  # cnc-ddraw's own preset
     assert install.status(gog_game).exe_name == GOG_EXE
@@ -296,7 +306,7 @@ def test_steam_leaves_its_launcher_alone(game):
     launcher = (game / GOG_EXE).read_bytes()
     install.install(game, 1832, log=quiet)
     assert (game / GOG_EXE).read_bytes() == launcher
-    assert Manifest.load(game / install.BACKUP_DIR).exe == STEAM_EXE
+    assert saved_manifest(game).exe == STEAM_EXE
     assert install.status(game).exe_name == STEAM_EXE
     assert not (game / install.BACKUP_DIR / GOG_EXE).exists()
 
@@ -307,7 +317,7 @@ def test_heroic_sets_and_removes_the_override(gog_game, heroic_prefix):
     text = proton.read(heroic_prefix)
     assert proton.current(text, GOG_EXE) == proton.VALUE
     assert proton.current(text, STEAM_EXE) is None
-    assert Manifest.load(gog_game / install.BACKUP_DIR).proton_user_reg == str(heroic_prefix)
+    assert saved_manifest(gog_game).proton_user_reg == str(heroic_prefix)
     assert not install.status(gog_game).proton_missing
     install.uninstall(gog_game, log=quiet)
     assert heroic_prefix.read_bytes() == original
@@ -348,13 +358,13 @@ def test_upgrading_a_steam_install_from_0_4_0(game, prefix):
     original = snapshot(game)
     install.install(game, 1832, log=quiet)
     as_installed_by_0_4_0(game)
-    manifest = Manifest.load(game / install.BACKUP_DIR)
+    manifest = saved_manifest(game)
     assert manifest.exe == STEAM_EXE and manifest.proton_user_reg is None
     state = install.status(game)
     assert state.installed and state.exe_name == STEAM_EXE and not state.proton_missing
     install.install(game, 1368, log=quiet)
     check_installed(game, 1368)
-    assert Manifest.load(game / install.BACKUP_DIR).proton_user_reg == str(prefix)
+    assert saved_manifest(game).proton_user_reg == str(prefix)
     install.uninstall(game, log=quiet)
     assert snapshot(game) == original
     assert prefix.read_bytes() == USER_REG.encode("latin-1")

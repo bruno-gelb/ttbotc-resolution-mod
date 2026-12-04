@@ -23,7 +23,9 @@ def test_heroic_installs_are_found(gog_game, tmp_path, monkeypatch):
     heroic_config(config, gog_game, tmp_path / "prefix")
     monkeypatch.chdir(tmp_path)
     assert gog_game.resolve() in find()
-    assert heroic.find(gog_game).wine_prefix == tmp_path / "prefix"
+    found = heroic.find(gog_game)
+    assert found is not None
+    assert found.wine_prefix == tmp_path / "prefix"
 
 
 def test_other_heroic_games_and_broken_settings_are_ignored(tmp_path, monkeypatch):

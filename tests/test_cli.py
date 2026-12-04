@@ -120,7 +120,9 @@ def test_after_a_steam_update_it_offers_to_apply_again(game):
     (game / STEAM_EXE).write_bytes(make_exe())
     result = run("--game-dir", game, input="1\n")
     assert "put back" in result.output
-    assert install.status(game).exe.width == 1368
+    exe = install.status(game).exe
+    assert exe is not None
+    assert exe.width == 1368
 
 
 def test_linux_asks_to_start_the_game_once_then_finishes(game, prefix):

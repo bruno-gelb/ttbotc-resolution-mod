@@ -87,6 +87,7 @@ def test_steams_prefix(tmp_path):
     game = tmp_path / "steamapps" / "common" / "Tzar"
     game.mkdir(parents=True)
     prefix = proton.find_prefix(game)
+    assert prefix is not None
     assert prefix.user_reg == tmp_path / "steamapps" / "compatdata" / "825730" / "pfx" / "user.reg"
     assert prefix.launcher == "Steam"
 
@@ -97,6 +98,7 @@ def test_heroics_prefix(gog_game, tmp_path, monkeypatch, wine_type, user_reg):
     monkeypatch.setattr(heroic, "CONFIG_DIRS", [config])
     heroic_config(config, gog_game, tmp_path / "prefix", wine_type)
     prefix = proton.find_prefix(gog_game)
+    assert prefix is not None
     assert prefix.user_reg == tmp_path / "prefix" / user_reg
     assert prefix.launcher == "Heroic"
 

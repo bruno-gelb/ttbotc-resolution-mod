@@ -47,5 +47,20 @@ target-version = "py312"
 # ruff's default rules plus imports sorted, pyupgrade and bugbear
 extend-select = ["I", "UP", "B"]
 
+[tool.ty.environment]
+# the tests import the scripts in src/tools (build_music, soundfont) the way the scripts do, from that folder
+extra-paths = ["src/tools"]
+
+[[tool.ty.overrides]]
+# pefile fills in a PE's section fields and DIRECTORY_ENTRY_* while parsing, so ty sees them as maybe missing or
+# None. These two are research scripts that read the game's exe, nearly all of it through pefile: these three rules
+# are off there (a warning would fail the hook too)
+include = ["src/tools/probe.py", "src/tools/xref.py"]
+
+[tool.ty.overrides.rules]
+missing-union-attribute = "ignore"
+invalid-argument-type = "ignore"
+not-iterable = "ignore"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -218,7 +218,10 @@ def test_the_dll_has_the_games_imports(tmp_path):
     dll = build_music.build_dll(tmp_path)
     pe = pefile.PE(str(dll))
     assert pe.FILE_HEADER.Machine == 0x14C  # 32-bit x86, like the game
-    assert pe.DIRECTORY_ENTRY_EXPORT.name == b"TZMUS.dll"
-    assert {e.name.decode() for e in pe.DIRECTORY_ENTRY_EXPORT.symbols} == GAME_IMPORTS
-    assert {i.dll.decode().lower() for i in pe.DIRECTORY_ENTRY_IMPORT} >= {"kernel32.dll"}
-    assert "winmm.dll" not in {i.dll.decode().lower() for i in pe.DIRECTORY_ENTRY_IMPORT}  # loaded by full path
+    # pefile adds the DIRECTORY_ENTRY_* attributes while parsing, so ty can't see them
+    exports = pe.DIRECTORY_ENTRY_EXPORT  # ty: ignore[missing-attribute]
+    imports = {i.dll.decode().lower() for i in pe.DIRECTORY_ENTRY_IMPORT}  # ty: ignore[missing-attribute]
+    assert exports.name == b"TZMUS.dll"
+    assert {e.name.decode() for e in exports.symbols} == GAME_IMPORTS
+    assert imports >= {"kernel32.dll"}
+    assert "winmm.dll" not in imports  # loaded by full path
