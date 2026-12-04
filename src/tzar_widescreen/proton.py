@@ -103,9 +103,11 @@ def remove(text: str, previous: str | None, exe: str) -> str:
     empty)."""
     lines = text.splitlines(keepends=True)
     found = _find(lines, exe)
-    if found is None or found[2] is None:
+    if found is None:
         return text
     start, end, value = found
+    if value is None:
+        return text
     if previous is not None:
         lines[value] = previous + "\n"
         return "".join(lines)

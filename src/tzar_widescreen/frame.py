@@ -73,6 +73,8 @@ def _ornament_period(rows, x0: int, x1: int) -> int:
                 n += 1
         if best is None or diff / n < best[1]:
             best = (period, diff / n)
+    if best is None:  # too narrow for even one period: not the frame this was written for
+        raise BadBitmap(f"the top bar's ornament is only {x1 - x0} pixels wide")
     return best[0]
 
 
