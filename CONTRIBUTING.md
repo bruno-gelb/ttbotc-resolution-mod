@@ -46,6 +46,14 @@ With [uv](https://docs.astral.sh/uv/):
 uv sync
 ```
 
+Every commit then runs gitleaks, ruff check, ruff format and ty through [pre-commit](https://pre-commit.com/). Install
+pre-commit (`uv tool install pre-commit`) and [gitleaks](https://github.com/gitleaks/gitleaks) once, then turn the
+hooks on in your clone:
+
+```bash
+pre-commit install
+```
+
 ```bash
 uv run python src/tools/fetch_cnc_ddraw.py
 ```
