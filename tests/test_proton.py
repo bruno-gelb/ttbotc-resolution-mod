@@ -1,6 +1,6 @@
 import pytest
-
 from conftest import GOG_EXE, STEAM_EXE, USER_REG, heroic_config
+
 from tzar_widescreen import heroic, proton
 
 HEADER = r"[Software\\Wine\\AppDefaults\\Tzar_.exe\\DllOverrides]"

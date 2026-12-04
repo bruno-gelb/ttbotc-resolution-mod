@@ -14,9 +14,9 @@ PyInstaller's bootloader ourselves.
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
-import struct
 import tempfile
 from importlib.metadata import version
 from pathlib import Path
@@ -147,9 +147,11 @@ def notices(platform: str) -> str:
 
     shaders = PACKAGE / "cnc_ddraw" / "Shaders"
     parts = [
-        f"tzar-widescreen ({PRODUCT}), {URL}\n"
-        "Copyright (c) 2026 Bruno Gelb, under the MIT License (below). This program bundles the software listed\n"
-        "after it, each under its own license.\n\n",
+        (
+            f"tzar-widescreen ({PRODUCT}), {URL}\n"
+            "Copyright (c) 2026 Bruno Gelb, under the MIT License (below). This program bundles the software listed\n"
+            "after it, each under its own license.\n\n"
+        ),
         section("ttbotc_resolution_mod: MIT License", ROOT / "LICENSE"),
         section(
             "cnc-ddraw, https://github.com/FunkyFr3sh/cnc-ddraw (ddraw.dll, ddraw.ini). Its shaders, in Shaders/,\n"

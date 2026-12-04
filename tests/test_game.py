@@ -1,4 +1,5 @@
 from conftest import GOG_EXE, STEAM_EXE, heroic_config
+
 from tzar_widescreen import heroic
 from tzar_widescreen.game import exe_name, find, is_game_dir
 

@@ -16,8 +16,8 @@ import pefile
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "tools"))
-import build_music  # noqa: E402
-import soundfont  # noqa: E402
+import build_music
+import soundfont
 
 RATE = 44100
 needs_zig = pytest.mark.skipif(

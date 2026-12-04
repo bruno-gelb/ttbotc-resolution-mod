@@ -52,7 +52,7 @@ def cstr(va):
         s = data[:end]
         if all(32 <= c < 127 for c in s):
             return s.decode()
-    except Exception:
+    except Exception:  # noqa: BLE001 a guess at any address: whatever fails there, it isn't a string
         return None
     return None
 

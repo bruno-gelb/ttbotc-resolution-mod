@@ -95,9 +95,8 @@ def main(path: str, mode: str = "all") -> None:
             for op in ins.operands:
                 if op.type == capstone.x86.X86_OP_IMM and op.imm in SIZES:
                     hits.append((ins.address, ins.mnemonic, ins.op_str, op.imm))
-                if op.type == capstone.x86.X86_OP_MEM and op.mem.base == 0 and op.mem.index == 0:
-                    if op.mem.disp in iat:
-                        iat_refs[iat[op.mem.disp]].append(ins.address)
+                if op.type == capstone.x86.X86_OP_MEM and op.mem.base == 0 and op.mem.index == 0 and op.mem.disp in iat:
+                    iat_refs[iat[op.mem.disp]].append(ins.address)
 
     print(f"\n== size immediates in code: {len(hits)}")
     by_val = defaultdict(int)
@@ -108,14 +107,14 @@ def main(path: str, mode: str = "all") -> None:
     # Width/height pairs close to each other are the strongest resolution candidates.
     hits.sort()
     pairs = []
-    for i, (a, mn, ops, v) in enumerate(hits):
+    for i, (a, _mn, _ops, v) in enumerate(hits):
         if v not in WIDTHS:
             continue
-        for b, mn2, ops2, v2 in hits[max(0, i - 6) : i + 7]:
+        for b, _mn2, _ops2, v2 in hits[max(0, i - 6) : i + 7]:
             if 0 < abs(b - a) <= 48 and (v, v2) in MODES:
                 pairs.append((a, v, b, v2))
     seen = set()
-    print(f"\n== width/height pairs within 48 bytes:")
+    print("\n== width/height pairs within 48 bytes:")
     for a, v, b, v2 in pairs:
         key = (min(a, b), max(a, b))
         if key in seen:
@@ -125,7 +124,7 @@ def main(path: str, mode: str = "all") -> None:
 
     if mode == "all":
         print("\n== all size immediates")
-        for a, mn, ops, v in hits:
+        for a, mn, ops, _v in hits:
             print(f"  {hex(a)}: {mn} {ops}")
 
     print("\n== call sites of interesting imports")

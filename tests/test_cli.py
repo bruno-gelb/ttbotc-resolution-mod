@@ -3,8 +3,8 @@ import sys
 
 import pytest
 from click.testing import CliRunner
-
 from conftest import GOG_EXE, STEAM_EXE, make_exe, snapshot
+
 from tzar_widescreen import __version__, cli, install
 
 

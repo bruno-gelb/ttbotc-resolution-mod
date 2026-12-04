@@ -253,7 +253,7 @@ def status_command(ctx: click.Context, game_dir: Path | None) -> None:
 def _offer_report(lead: str, message: str, trace: str | None = None) -> None:
     try:
         url = report.issue_url(message, trace)
-    except Exception:  # never let the report hide the error it's about
+    except Exception:  # noqa: BLE001 never let the report hide the error it's about
         url = f"{report.ISSUES}/new"
     click.echo(f"\n{lead} This link starts a GitHub issue with the details filled in; nothing is sent")
     click.echo("until you submit it:")
@@ -276,7 +276,7 @@ def main() -> None:
         click.echo(f"\nCan't continue: {error}")
         _offer_report("Stuck?", str(error))
         code = 1
-    except Exception as error:  # a bug in the mod: show it, and keep the window open for it
+    except Exception as error:  # noqa: BLE001 a bug in the mod: show it, and keep the window open for it
         trace = traceback.format_exc()
         click.echo(f"\n{trace.rstrip()}")
         click.echo("\nSomething went wrong inside the mod: that's a bug in it, not something you did.")
