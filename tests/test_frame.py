@@ -26,8 +26,8 @@ def test_widen_sets_the_new_size():
 def test_widen_keeps_the_left_part_and_the_ornament_end():
     rows, wide = pixels(make_frame()), pixels(frame.widen(make_frame(), 1832))
     for y in (0, 15, 29):
-        assert wide[y][:frame.ORNAMENT_X] == rows[y][:frame.ORNAMENT_X]
-        assert wide[y][-(1024 - frame.ORNAMENT_X):] == rows[y][frame.ORNAMENT_X:]
+        assert wide[y][: frame.ORNAMENT_X] == rows[y][: frame.ORNAMENT_X]
+        assert wide[y][-(1024 - frame.ORNAMENT_X) :] == rows[y][frame.ORNAMENT_X :]
     for y in (30, 400, 767):
         assert wide[y][:1024] == rows[y]
 
@@ -35,7 +35,7 @@ def test_widen_keeps_the_left_part_and_the_ornament_end():
 def test_widen_repeats_the_ornament_and_extends_the_map_view():
     wide = pixels(frame.widen(make_frame(), 1832))
     top = wide[10]
-    filled = top[frame.ORNAMENT_X:1832 - (1024 - frame.ORNAMENT_X)]
+    filled = top[frame.ORNAMENT_X : 1832 - (1024 - frame.ORNAMENT_X)]
     assert all(filled[x] == filled[x % ORNAMENT_PERIOD] for x in range(len(filled)))
     assert set(wide[400][1024:]) == {KEY}
 

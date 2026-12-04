@@ -35,7 +35,7 @@ LABELLED = re.compile(r"ttbotc_resolution_mod \S+\. game (.*)")
 # tzar.ini also holds the player's settings, so only these keys are changed, and put back on uninstall.
 TZAR_INI_KEYS = [
     ("DEFAULTS", "LAYOUT", LAYOUT),
-    ("VIDEO", "DIRECTXDEVICE", "0"),             # DirectDraw (cnc-ddraw) instead of GDI
+    ("VIDEO", "DIRECTXDEVICE", "0"),  # DirectDraw (cnc-ddraw) instead of GDI
     ("VIDEO", "DIRECTDRAW_DEVICESNUMBER", "2"),  # what the game expects when cnc-ddraw reports its one device
 ]
 
@@ -64,9 +64,11 @@ def _manifest(game_dir: Path) -> Manifest | None:
     try:
         return Manifest.load(_backup(game_dir))
     except DamagedManifest as error:
-        raise InstallError(f"the mod's backup record is damaged: {error}. The original files are still in "
-                           f"{BACKUP_DIR}/; restore them by hand, or have Steam or Heroic verify the game's files "
-                           f"and delete that folder") from error
+        raise InstallError(
+            f"the mod's backup record is damaged: {error}. The original files are still in "
+            f"{BACKUP_DIR}/; restore them by hand, or have Steam or Heroic verify the game's files "
+            f"and delete that folder"
+        ) from error
 
 
 def _exe_name(game_dir: Path, manifest: Manifest | None) -> str | None:
@@ -96,8 +98,15 @@ def status(game_dir: Path) -> Status:
         reg = _user_reg(game_dir, manifest)
         if reg is not None:  # None: a launcher the mod doesn't know, so it can't tell
             proton_missing = not reg.is_file() or proton.current(proton.read(reg), manifest.exe) != proton.VALUE
-    return Status(manifest is not None, manifest.version if manifest else None,
-                  manifest.width if manifest else None, exe, error, name, proton_missing)
+    return Status(
+        manifest is not None,
+        manifest.version if manifest else None,
+        manifest.width if manifest else None,
+        exe,
+        error,
+        name,
+        proton_missing,
+    )
 
 
 def _write(path: Path, data: bytes) -> None:
@@ -121,8 +130,10 @@ def _set_proton_override(game_dir: Path, manifest: Manifest, log) -> bool:
     there yet: the launcher creates it when the game first starts."""
     reg = _user_reg(game_dir, manifest)
     if reg is None:
-        log("Couldn't tell which Wine prefix runs the game, so Wine may still use its own DirectDraw. If the game "
-            'doesn\'t fill the screen, add WINEDLLOVERRIDES="ddraw=n,b" to its launch options')
+        log(
+            "Couldn't tell which Wine prefix runs the game, so Wine may still use its own DirectDraw. If the game "
+            'doesn\'t fill the screen, add WINEDLLOVERRIDES="ddraw=n,b" to its launch options'
+        )
         return True
     if not reg.is_file():
         return False
@@ -185,9 +196,11 @@ def install(game_dir: Path, width: int = resolutions.DEFAULT_WIDTH, log=print) -
 
     if manifest is None:
         if frame.size(paths[FRAME].read_bytes())[0] != 1024:
-            raise InstallError("the game's files were already changed by something else. Restore them first "
-                               "(in Steam: Properties, Installed Files, Verify integrity of game files; in Heroic: "
-                               "the game's Verify and Repair)")
+            raise InstallError(
+                "the game's files were already changed by something else. Restore them first "
+                "(in Steam: Properties, Installed Files, Verify integrity of game files; in Heroic: "
+                "the game's Verify and Repair)"
+            )
         log(f"Backing up the original files to {backup.name}/")
         backup.mkdir(exist_ok=True)
         for rel in [exe, *BACKED_UP]:

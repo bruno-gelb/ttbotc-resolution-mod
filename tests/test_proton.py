@@ -10,7 +10,7 @@ EXE = STEAM_EXE
 def test_add_appends_the_section():
     text = proton.add(USER_REG, 1794532075, EXE)
     assert text.startswith(USER_REG)
-    assert text[len(USER_REG):] == f"\n{HEADER} 1794532075\n" + '"ddraw"="native,builtin"\n'
+    assert text[len(USER_REG) :] == f"\n{HEADER} 1794532075\n" + '"ddraw"="native,builtin"\n'
     assert proton.current(text, EXE) == proton.VALUE
 
 
@@ -31,8 +31,10 @@ def test_add_to_a_file_without_a_final_newline():
 @pytest.fixture
 def existing():
     """Tzar's section already there, Wine-style, with another override and a section after it."""
-    return USER_REG.replace("[Volatile Environment]",
-                            f'{HEADER} 5\n#time=1dd\n"ddraw"="builtin"\n"dinput"="native"\n\n[Volatile Environment]')
+    return USER_REG.replace(
+        "[Volatile Environment]",
+        f'{HEADER} 5\n#time=1dd\n"ddraw"="builtin"\n"dinput"="native"\n\n[Volatile Environment]',
+    )
 
 
 def test_add_replaces_an_existing_ddraw_line(existing):

@@ -28,10 +28,10 @@ def install(game_dir: Path, width: int, height: int, exe: str) -> None:
     shutil.copytree(BUNDLED / "Shaders", game_dir / "Shaders")
     text = ini.read(BUNDLED / "ddraw.ini")
     for key, value in [
-        ("fullscreen", "true"),               # fill the screen
-        ("maintas", "true"),                  # keep the aspect ratio
+        ("fullscreen", "true"),  # fill the screen
+        ("maintas", "true"),  # keep the aspect ratio
         ("inject_resolution", f"{width}x{height}"),  # the display mode the game asks for
-        ("resolutions", "2"),                 # the full list of modes
+        ("resolutions", "2"),  # the full list of modes
         ("renderer", "opengl"),
     ]:
         text = ini.set_key(text, "ddraw", key, value)

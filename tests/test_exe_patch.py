@@ -44,7 +44,7 @@ def test_apply_again_with_another_size():
 def test_partly_patched_exe_is_counted():
     data = bytearray(make_exe())
     fix = exe_patch.FIXED_PATCHES[0]
-    data[fix.va - IMAGE_BASE:fix.va - IMAGE_BASE + len(fix.patched)] = fix.patched
+    data[fix.va - IMAGE_BASE : fix.va - IMAGE_BASE + len(fix.patched)] = fix.patched
     assert exe_patch.inspect(bytes(data)).patched == 1
 
 
@@ -84,7 +84,7 @@ def test_the_music_patch_renames_winmm_and_comes_off():
     patched = exe_patch.apply(data, 1832, 768, music=True)
     assert exe_patch.inspect(patched).music and not exe_patch.inspect(data).music
     off = exe_patch.MUSIC_PATCH.va - 0x400000
-    assert patched[off:off + 10] == b"TZMUS.dll\0"
+    assert patched[off : off + 10] == b"TZMUS.dll\0"
     assert not exe_patch.inspect(exe_patch.apply(patched, 1832, 768)).music  # without music: back to WINMM.dll
     assert exe_patch.original(patched) == data
 
@@ -92,6 +92,6 @@ def test_the_music_patch_renames_winmm_and_comes_off():
 def test_an_unknown_import_name_is_refused():
     data = bytearray(make_exe())
     off = exe_patch.MUSIC_PATCH.va - 0x400000
-    data[off:off + 9] = b"OTHER.dll"
+    data[off : off + 9] = b"OTHER.dll"
     with pytest.raises(exe_patch.UnknownExe):
         exe_patch.inspect(bytes(data))

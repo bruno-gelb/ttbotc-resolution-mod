@@ -111,7 +111,7 @@ def remove(text: str, previous: str | None, exe: str) -> str:
         return "".join(lines)
     del lines[value]
     end -= 1
-    if all(not line.strip() or line.startswith("#") for line in lines[start + 1:end]):
+    if all(not line.strip() or line.startswith("#") for line in lines[start + 1 : end]):
         # A section in the middle takes its trailing blank line along. The last one has none: take the blank line
         # before it instead, the one add() put there.
         if end == len(lines) and start > 0 and not lines[start - 1].strip():

@@ -104,22 +104,24 @@ def inspect(data: bytes) -> ExeState:
     sizes = {}
     for p in SIZE_PATCHES:
         off = offsets[p.va]
-        cur = bytes(data[off:off + len(p.original)])
+        cur = bytes(data[off : off + len(p.original)])
         size = struct.calcsize(p.fmt)
-        if cur[:p.value_offset] != p.original[:p.value_offset] or \
-                cur[p.value_offset + size:] != p.original[p.value_offset + size:]:
+        if (
+            cur[: p.value_offset] != p.original[: p.value_offset]
+            or cur[p.value_offset + size :] != p.original[p.value_offset + size :]
+        ):
             raise UnknownExe(f"unexpected bytes at {p.va:#x}: {cur.hex(' ')}")
         sizes[p.which] = struct.unpack_from(p.fmt, cur, p.value_offset)[0]
     patched = 0
     for p in FIXED_PATCHES:
         off = offsets[p.va]
-        cur = bytes(data[off:off + len(p.original)])
+        cur = bytes(data[off : off + len(p.original)])
         if cur == p.patched:
             patched += 1
         elif cur != p.original:
             raise UnknownExe(f"unexpected bytes at {p.va:#x}: {cur.hex(' ')}")
     off = offsets[MUSIC_PATCH.va]
-    cur = bytes(data[off:off + len(MUSIC_PATCH.original)])
+    cur = bytes(data[off : off + len(MUSIC_PATCH.original)])
     if cur not in (MUSIC_PATCH.original, MUSIC_PATCH.patched):
         raise UnknownExe(f"unexpected bytes at {MUSIC_PATCH.va:#x}: {cur!r}")
     return ExeState(patched, len(FIXED_PATCHES), sizes["width"], sizes["height"], cur == MUSIC_PATCH.patched)
@@ -134,9 +136,9 @@ def apply(data: bytes, width: int, height: int, music: bool = False) -> bytes:
     for p in SIZE_PATCHES:
         struct.pack_into(p.fmt, out, offsets[p.va] + p.value_offset, values[p.which])
     for p in FIXED_PATCHES:
-        out[offsets[p.va]:offsets[p.va] + len(p.patched)] = p.patched
+        out[offsets[p.va] : offsets[p.va] + len(p.patched)] = p.patched
     music_bytes = MUSIC_PATCH.patched if music else MUSIC_PATCH.original
-    out[offsets[MUSIC_PATCH.va]:offsets[MUSIC_PATCH.va] + len(music_bytes)] = music_bytes
+    out[offsets[MUSIC_PATCH.va] : offsets[MUSIC_PATCH.va] + len(music_bytes)] = music_bytes
     return bytes(out)
 
 
@@ -146,7 +148,7 @@ def original(data: bytes) -> bytes:
     offsets = _offsets(data)
     out = bytearray(data)
     for p in [*SIZE_PATCHES, *FIXED_PATCHES, MUSIC_PATCH]:
-        out[offsets[p.va]:offsets[p.va] + len(p.original)] = p.original
+        out[offsets[p.va] : offsets[p.va] + len(p.original)] = p.original
     return bytes(out)
 
 
