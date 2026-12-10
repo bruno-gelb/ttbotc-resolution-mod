@@ -15,7 +15,7 @@ import pefile
 
 from tzar_widescreen import __version__, game
 
-ISSUES = "https://github.com/bruno-gelb/ttbotc_resolution_mod/issues"
+ISSUES = "https://github.com/bruno-gelb/ttbotc-resolution-mod/issues"
 # GitHub fails on long issue links (checked 2026-11-17): the issue form from about 7,000 characters (500), and for a
 # player who isn't signed in, its sign-in page, which encodes the whole link into its own a second time, from about
 # 5,000 (414). Long tracebacks lose their first lines to fit.

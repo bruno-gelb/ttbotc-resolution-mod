@@ -7,7 +7,7 @@ This is for the GOG version installed with [Heroic](https://heroicgameslauncher.
 2. Run this in a terminal:
 
    ```bash
-   curl -fLO https://github.com/bruno-gelb/ttbotc_resolution_mod/releases/latest/download/tzar-widescreen-linux && chmod +x tzar-widescreen-linux && ./tzar-widescreen-linux
+   curl -fLO https://github.com/bruno-gelb/ttbotc-resolution-mod/releases/latest/download/tzar-widescreen-linux && chmod +x tzar-widescreen-linux && ./tzar-widescreen-linux
    ```
 
 3. Press Enter twice: the program finds the game, picks the resolution that matches your screen and installs the mod.

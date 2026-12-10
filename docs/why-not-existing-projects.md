@@ -2,7 +2,7 @@
 
 Other ways players make [Tzar: The Burden of the Crown][tzar] work on modern PCs, compared with this mod. Most of them
 come from the Steam thread [DONT BUY][thread], PCGamingWiki's [page on the game][pcgw] and the GOG forum. Checked
-2026-11-13 ([#22](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/22)).
+2026-11-13 ([#22](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues/22)).
 
 For comparison, this mod ([how it works](how-it-works.md)):
 
@@ -11,7 +11,7 @@ For comparison, this mod ([how it works](how-it-works.md)):
 - shows more of the map, at any width from 1032 to 2198 and a height of 768, with the left panel only;
 - installs and uninstalls with one program, and keeps the originals;
 - is made for the Steam and GOG versions, on Windows and on Linux (Proton, Heroic), though it hasn't been tried on
-  Windows yet ([#7](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/7));
+  Windows yet ([#7](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues/7));
 - plays the music on Linux;
 - is MIT-licensed and ships none of the game's files.
 
@@ -42,7 +42,7 @@ above claims to fix these yet, this mod included. Two leads from them, neither t
 
 ## What this mod can learn
 
-It's in the mod's [GitHub issues](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues).
+It's in the mod's [GitHub issues](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues).
 
 ## Not compared
 
@@ -62,4 +62,4 @@ alongside this mod, untested.
 [retzar]: https://github.com/ColCarlo/ReTzar
 [tzaronline]: https://tzaronline.com/
 [cdaudio]: https://sourceforge.net/p/dxwnd/discussion/general/thread/5acf883519/
-[i2]: https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/2
+[i2]: https://github.com/bruno-gelb/ttbotc-resolution-mod/issues/2

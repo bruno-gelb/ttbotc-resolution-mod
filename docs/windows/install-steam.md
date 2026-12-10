@@ -1,7 +1,7 @@
 # Install on Windows, Steam version
 
 1. [Download the program][download] and double-click it. Windows may say it protected your PC, because the program
-   isn't signed yet ([#25](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/25)): click **More info**,
+   isn't signed yet ([#25](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues/25)): click **More info**,
    then **Run anyway**.
 2. Press Enter twice: the program finds the game, picks the resolution that matches your screen and installs the mod.
 3. Play from Steam as usual.
@@ -10,7 +10,7 @@ To change the resolution, run the program again. Run it again after a Steam upda
 remove the mod, see [Uninstall](uninstall-steam.md).
 
 The mod hasn't been tried on Windows yet: if something goes wrong, please tell us in
-[#7](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/7).
+[#7](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues/7).
 
 ## More
 
@@ -22,4 +22,4 @@ The mod hasn't been tried on Windows yet: if something goes wrong, please tell u
 - If it can't find the game, copy the program into the game's folder (in Steam: right-click Tzar, **Manage**,
   **Browse local files**) and run it from there.
 
-[download]: https://github.com/bruno-gelb/ttbotc_resolution_mod/releases/latest/download/tzar-widescreen-windows.exe
+[download]: https://github.com/bruno-gelb/ttbotc-resolution-mod/releases/latest/download/tzar-widescreen-windows.exe

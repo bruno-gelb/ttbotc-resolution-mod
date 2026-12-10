@@ -23,8 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "src" / "tzar_widescreen"
-PRODUCT = "ttbotc_resolution_mod"
-URL = "https://github.com/bruno-gelb/ttbotc_resolution_mod"
+PRODUCT = "ttbotc-resolution-mod"
+URL = "https://github.com/bruno-gelb/ttbotc-resolution-mod"
 
 # PyInstaller's --version-file format: Python code it evaluates with the classes from
 # PyInstaller.utils.win32.versioninfo. 0x0409, 1200: US English, Unicode, the same as the 040904B0 table.
@@ -152,7 +152,7 @@ def notices(platform: str) -> str:
             "Copyright (c) 2026 Bruno Gelb, under the MIT License (below). This program bundles the software listed\n"
             "after it, each under its own license.\n\n"
         ),
-        section("ttbotc_resolution_mod: MIT License", ROOT / "LICENSE"),
+        section("ttbotc-resolution-mod: MIT License", ROOT / "LICENSE"),
         section(
             "cnc-ddraw, https://github.com/FunkyFr3sh/cnc-ddraw (ddraw.dll, ddraw.ini). Its shaders, in Shaders/,\n"
             "come from https://github.com/libretro/glsl-shaders; each one carries its authors' copyright and\n"

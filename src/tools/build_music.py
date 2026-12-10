@@ -66,7 +66,7 @@ def write_licenses() -> None:
     mingw = (zig / "lib" / "libc" / "mingw" / "COPYING").read_text(encoding="utf-8")
     (OUT / "TZMUS-LICENSES.txt").write_text(
         "TZMUS.dll and TZMUS.sf2 play Tzar's music on Linux, for the Tzar widescreen mod\n"
-        "(https://github.com/bruno-gelb/ttbotc_resolution_mod, MIT license).\n\n"
+        "(https://github.com/bruno-gelb/ttbotc-resolution-mod, MIT license).\n\n"
         "TZMUS.dll includes TinySoundFont (https://github.com/schellingb/TinySoundFont):\n\n"
         f"{tsf}\n\n"
         "TZMUS.dll is compiled with Zig (https://ziglang.org/), and includes parts of Zig's compiler runtime:\n\n"
