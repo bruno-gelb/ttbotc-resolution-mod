@@ -20,7 +20,7 @@ and puts them back when you remove the mod.
    scales the picture up to fill your screen. On Linux, the program also tells Wine (Steam's Proton, or the one
    Heroic runs the game with), in the game's own Wine settings, to use cnc-ddraw instead of its built-in DirectDraw.
 5. **The version line on the main menu**, in its bottom-right corner, gets the mod's name and version in front:
-   `ttbotc_resolution_mod 0.4.0. game Version 1.10, 2/03/2002`. The game takes the word "Version" from its text
+   `ttbotc-resolution-mod <version>. game Version 1.10, 2/03/2002`. The game takes the word "Version" from its text
    file `LOCAL/STRINGS.INI`, so that one line is all that changes.
 6. **On Linux, the music.** The game's music is MIDI: notes, which Windows turns into sound with a synthesizer of its
    own. Wine has none, so on Linux the music was silent and only the sound effects played. The mod brings one:

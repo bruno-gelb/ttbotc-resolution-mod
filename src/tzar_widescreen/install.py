@@ -30,8 +30,9 @@ BACKED_UP = [LAYOUT_INI, FRAME]
 # Unlike the files above, it's optional, since a copy of the game could lack it. Versions before 0.4.0 didn't change
 # it, so their backups don't have it: then it's still the original.
 STRINGS_INI = "LOCAL/STRINGS.INI"
-MENU_LABEL = "ttbotc_resolution_mod {version}. game {original}"
-LABELLED = re.compile(r"ttbotc_resolution_mod \S+\. game (.*)")
+MENU_LABEL = "ttbotc-resolution-mod {version}. game {original}"
+# Versions up to 0.7.0 wrote the name with underscores, and their label can still be in a game's STRINGS.INI.
+LABELLED = re.compile(r"ttbotc[-_]resolution[-_]mod \S+\. game (.*)")
 # tzar.ini also holds the player's settings, so only these keys are changed, and put back on uninstall.
 TZAR_INI_KEYS = [
     ("DEFAULTS", "LAYOUT", LAYOUT),

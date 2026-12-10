@@ -16,8 +16,8 @@ dependencies = [
 tzar-widescreen = "tzar_widescreen.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/bruno-gelb/ttbotc_resolution_mod"
-Issues = "https://github.com/bruno-gelb/ttbotc_resolution_mod/issues"
+Homepage = "https://github.com/bruno-gelb/ttbotc-resolution-mod"
+Issues = "https://github.com/bruno-gelb/ttbotc-resolution-mod/issues"
 
 # Every dependency is pinned to an exact version here, and with its whole tree in uv.lock.
 [dependency-groups]

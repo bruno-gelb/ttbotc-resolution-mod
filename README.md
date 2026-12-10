@@ -39,9 +39,9 @@ Run the program again and choose to remove the mod, or let your launcher put the
 
 ## Help wanted
 
-Known problems and plans are [GitHub issues](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues). Bug
+Known problems and plans are [GitHub issues](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues). Bug
 reports, feature requests and help with testing are most welcome there. Testing on Windows helps the most, since I
-don't currently have a machine with it: see [#7](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/7).
+don't currently have a machine with it: see [#7](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues/7).
 
 ## License
 

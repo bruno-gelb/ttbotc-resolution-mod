@@ -96,7 +96,7 @@ whether the config is valid; if not, the game shows `invalidcfg` from `LOCAL/STR
   when a device comes or goes (Bluetooth headphones), and the error comes back.** Wine's wave and DirectSound outputs
   are the PipeWire sinks plus Wine's own default "PulseAudio Output", and its MIDI outputs are the writable ALSA
   sequencer ports outside the kernel's System client (`/proc/asound/seq/clients`). Patching the check out was
-  [#4](https://github.com/bruno-gelb/ttbotc_resolution_mod/issues/4) (below).
+  [#4](https://github.com/bruno-gelb/ttbotc-resolution-mod/issues/4) (below).
 - **DirectDraw (`0x455890`, only when `DIRECTXDEVICE` isn't -1).** `DIRECTDRAW_DEVICESNUMBER` - 1 must equal the
   number of devices `DirectDrawEnumerateA` reports (callback `0x50fc00` counts all of them). cnc-ddraw reports one,
   so the shipped value 2 works.
@@ -123,7 +123,7 @@ y = 581 and 580 of the 800x600 menu. So on a wider screen it sits in the menu pi
 The object is 0x168 bytes (allocated at `0x439150`) and nothing in `mainscr` uses it past `0x60`, so the buffer has
 about 260 bytes, with no length check: keep the text well under that. `[general] version` is read nowhere else, so
 changing it only changes this line; the multiplayer version checks use the numbers. The mod puts
-`ttbotc_resolution_mod <version>. game ` in front of it (0.4.0).
+`ttbotc-resolution-mod <version>. game ` in front of it (0.4.0, with underscores until 0.7.0).
 
 `|` can't go in the text: `STRINGS.INI` uses it to split a label from its hint (`single = SINGLE PLAYER| Single player
 game`), and the game shows only what comes before it. Tested 2026-11-13: with `| game ` in front, the menu read

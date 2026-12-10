@@ -104,7 +104,7 @@ def test_an_exe_patched_by_hand_is_backed_up_as_the_original(game):
     assert (game / install.BACKUP_DIR / STEAM_EXE).read_bytes() == make_exe()
 
 
-LABEL = f"ttbotc_resolution_mod {__version__}. game Version"
+LABEL = f"ttbotc-resolution-mod {__version__}. game Version"
 
 
 def menu_label(game):
@@ -147,10 +147,17 @@ def test_uninstall_from_before_the_label_leaves_strings_ini_alone(game):
     assert (game / install.STRINGS_INI).read_bytes() == STRINGS_INI.encode("latin-1")
 
 
-def test_a_label_left_behind_is_not_kept_as_the_original(game):
+@pytest.mark.parametrize(
+    "left",
+    [
+        "ttbotc_resolution_mod 0.4.0. game Version",  # the name had underscores up to 0.7.0
+        "ttbotc-resolution-mod 0.8.0. game Version",
+    ],
+)
+def test_a_label_left_behind_is_not_kept_as_the_original(game, left):
     # an older version of the mod removed itself without knowing about the label
     path = game / install.STRINGS_INI
-    ini.write(path, ini.set_key(ini.read(path), "general", "version", "ttbotc_resolution_mod 0.4.0. game Version"))
+    ini.write(path, ini.set_key(ini.read(path), "general", "version", left))
     install.install(game, 1832, log=quiet)
     assert menu_label(game) == LABEL
     install.uninstall(game, log=quiet)
