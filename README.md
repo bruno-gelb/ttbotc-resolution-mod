@@ -1,5 +1,9 @@
 # [Tzar: The Burden of the Crown][tzar] — widescreen resolution mod
 
+[![version](https://img.shields.io/github/v/release/bruno-gelb/ttbotc-resolution-mod?label=version)](https://github.com/bruno-gelb/ttbotc-resolution-mod/releases/latest)
+[![license](https://img.shields.io/github/license/bruno-gelb/ttbotc-resolution-mod?color=orange)](LICENSE)
+[![build](https://img.shields.io/github/actions/workflow/status/bruno-gelb/ttbotc-resolution-mod/tests.yml?branch=main&label=build)](https://github.com/bruno-gelb/ttbotc-resolution-mod/actions/workflows/tests.yml?query=branch%3Amain)
+
 An unofficial fan mod that runs [Tzar][tzar] ([Haemimont Games][haemimont], 2000) at a widescreen resolution, such
 as 21:9 for an ultrawide monitor, so the game shows more of the map instead of stretching a 4:3 picture.
 
